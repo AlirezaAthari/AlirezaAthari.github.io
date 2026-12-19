@@ -1,0 +1,75 @@
+---
+import { emailDisplay, mailtoHref, siteConfig, type Locale } from '../config/site';
+import { t } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  compact?: boolean;
+}
+
+const { locale, compact = false } = Astro.props;
+const copy = t(locale);
+const telegramHref = siteConfig.links.telegram.trim();
+const telegramReady = telegramHref.length > 0;
+
+const items = [
+  {
+    href: siteConfig.links.linkedin,
+    label: copy.linkedin,
+    detail: copy.linkedinDetail,
+    comingSoon: false,
+  },
+  {
+    href: telegramReady ? telegramHref : '',
+    label: copy.telegram,
+    detail: telegramReady ? copy.telegramDetail : copy.comingSoon,
+    comingSoon: !telegramReady,
+  },
+  {
+    href: siteConfig.links.github,
+    label: copy.github,
+    detail: copy.githubDetail,
+    comingSoon: false,
+  },
+  {
+    href: mailtoHref(siteConfig.links.email),
+    label: copy.email,
+    detail: emailDisplay(siteConfig.links.email),
+    comingSoon: false,
+  },
+].filter((item) => item.comingSoon || (item.href && item.href !== 'mailto:'));
+---
+
+{
+  compact ? (
+    <div class="footer-links">
+      {items.map((item) =>
+        item.comingSoon ? (
+          <span class="footer-soon">
+            {item.label} · {copy.comingSoon}
+          </span>
+        ) : (
+          <a href={item.href} rel="noreferrer">
+            {item.label}
+          </a>
+        ),
+      )}
+    </div>
+  ) : (
+    <div class="links-hub">
+      {items.map((item) =>
+        item.comingSoon ? (
+          <div class="link-chip is-disabled" aria-disabled="true">
+            <strong>{item.label}</strong>
+            <span>{copy.comingSoon}</span>
+          </div>
+        ) : (
+          <a class="link-chip" href={item.href} rel="noreferrer">
+            <strong>{item.label}</strong>
+            <span>{item.detail}</span>
+          </a>
+        ),
+      )}
+    </div>
+  )
+}

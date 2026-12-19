@@ -1,0 +1,72 @@
+---
+import '@fontsource-variable/vazirmatn';
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { siteConfig, type Locale } from '../config/site';
+import { dirFor, localePath } from '../lib/paths';
+import { t } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+  path?: string;
+}
+
+const { locale, title, description, path = '' } = Astro.props;
+const copy = t(locale);
+const pageTitle = title ? `${title} · ${siteConfig.name[locale]}` : siteConfig.title[locale];
+const pageDescription = description ?? siteConfig.valueProposition[locale];
+const canonical = new URL(localePath(locale, path), Astro.site);
+const dir = dirFor(locale);
+const faviconHref = `${import.meta.env.BASE_URL}favicon.png`;
+const appleTouchHref = `${import.meta.env.BASE_URL}apple-touch-icon.png`;
+const ogImage = new URL(`${import.meta.env.BASE_URL}images/logo.png`, Astro.site);
+---
+
+<!doctype html>
+<html lang={locale} dir={dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={faviconHref} type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href={appleTouchHref} sizes="180x180" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={siteConfig.name[locale]} />
+    <meta property="og:locale" content={locale === 'fa' ? 'fa_IR' : 'en_US'} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:image" content={ogImage} />
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var theme =
+            stored ||
+            (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">{copy.skipToContent}</a>
+    <Header locale={locale} />
+    <main id="content" class="shell">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+  </body>
+</html>

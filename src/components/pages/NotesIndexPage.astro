@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NoteCard from '../NoteCard.astro';
+import type { Locale } from '../../config/site';
+import { getNotes } from '../../lib/notes';
+import { t } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
+const notes = await getNotes(locale);
+---
+
+<BaseLayout locale={locale} title={copy.notesTitle} description={copy.notesLead} path="notes">
+  <header class="page-intro">
+    <h1>{copy.notesTitle}</h1>
+    <p class="lede">{copy.notesLead}</p>
+  </header>
+  <div class="note-list">
+    {notes.map((note) => <NoteCard locale={locale} note={note} />)}
+  </div>
+</BaseLayout>

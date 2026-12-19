@@ -1,0 +1,49 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { Locale } from '../../config/site';
+import { localePath } from '../../lib/paths';
+import { formatDate, noteSlug, type Note } from '../../lib/notes';
+import { t, tagLabel } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  note: Note;
+}
+
+const { locale, note } = Astro.props;
+const copy = t(locale);
+const { Content } = await render(note);
+---
+
+<BaseLayout
+  locale={locale}
+  title={note.data.title}
+  description={note.data.description}
+  path={`notes/${noteSlug(note)}`}
+>
+  <article class="article">
+    <p><a href={localePath(locale, 'notes')}>{copy.backToNotes}</a></p>
+    {
+      note.data.starterDraft && (
+        <p class="draft-banner">{copy.starterDraft}</p>
+      )
+    }
+    <header class="article-header">
+      <div class="meta">
+        <span>
+          {copy.publishedOn}{' '}
+          <time datetime={note.data.date.toISOString()}>{formatDate(note.data.date, locale)}</time>
+        </span>
+      </div>
+      <h1>{note.data.title}</h1>
+      <p class="lede">{note.data.description}</p>
+      <div class="tag-row" aria-label={copy.tags}>
+        {note.data.tags.map((tag) => <span class="tag">{tagLabel(tag, locale)}</span>)}
+      </div>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

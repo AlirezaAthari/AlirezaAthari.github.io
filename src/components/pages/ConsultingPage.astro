@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Avatar from '../Avatar.astro';
+import LinkHub from '../LinkHub.astro';
+import type { Locale } from '../../config/site';
+import { t } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  title={copy.consultingTitle}
+  description={copy.consultingLead}
+  path="consulting"
+>
+  <header class="page-intro">
+    <div class="bio-row">
+      <Avatar locale={locale} />
+      <div>
+        <h1>{copy.consultingTitle}</h1>
+        <p class="lede">{copy.consultingLead}</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="offer-grid">
+    <article class="offer">
+      <h2>{copy.offerWorkflowTitle}</h2>
+      <p>{copy.offerWorkflowBody}</p>
+    </article>
+    <article class="offer">
+      <h2>{copy.offerStandardsTitle}</h2>
+      <p>{copy.offerStandardsBody}</p>
+    </article>
+    <article class="offer">
+      <h2>{copy.offerWorkshopsTitle}</h2>
+      <p>{copy.offerWorkshopsBody}</p>
+    </article>
+  </div>
+
+  <section class="section" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">{copy.contactTitle}</h2>
+    <p class="muted">{copy.contactLead}</p>
+    <div style="margin-top: 1.1rem;">
+      <LinkHub locale={locale} />
+    </div>
+  </section>
+</BaseLayout>

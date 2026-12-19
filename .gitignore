@@ -1,0 +1,15 @@
+# dependencies
+node_modules/
+
+# build
+dist/
+.astro/
+
+# env
+.env
+.env.*
+!.env.example
+
+# logs and OS
+npm-debug.log*
+.DS_Store

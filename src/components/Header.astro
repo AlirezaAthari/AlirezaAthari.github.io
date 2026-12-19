@@ -1,0 +1,121 @@
+---
+import { siteConfig, type Locale } from '../config/site';
+import { localePath, otherLocale, switchLocalePath, withBase } from '../lib/paths';
+import { t } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
+const pathname = Astro.url.pathname;
+const target = otherLocale(locale);
+const switchHref = switchLocalePath(pathname, target);
+
+const links = [
+  { href: localePath(locale), label: copy.navHome, match: localePath(locale) },
+  { href: localePath(locale, 'notes'), label: copy.navNotes, match: localePath(locale, 'notes') },
+  {
+    href: localePath(locale, 'projects'),
+    label: copy.navProjects,
+    match: localePath(locale, 'projects'),
+  },
+  {
+    href: localePath(locale, 'consulting'),
+    label: copy.navConsulting,
+    match: localePath(locale, 'consulting'),
+  },
+];
+
+function isCurrent(match: string) {
+  if (match === localePath(locale)) {
+    return pathname === match;
+  }
+  return pathname === match || pathname.startsWith(match);
+}
+---
+
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href={localePath(locale)}>
+      <img
+        class="brand-mark"
+        src={withBase('images/logo.png')}
+        alt=""
+        width="34"
+        height="34"
+        decoding="async"
+      />
+      <span>{siteConfig.name[locale]}</span>
+    </a>
+    <nav class="nav" id="site-nav" data-nav>
+      {
+        links.map((link) => (
+          <a href={link.href} aria-current={isCurrent(link.match) ? 'page' : undefined}>
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="header-tools">
+      <a
+        class="lang-switch"
+        href={switchHref}
+        hreflang={target}
+        lang={target}
+        aria-label={copy.language}
+      >
+        {target === 'en' ? copy.switchToEnglish : copy.switchToPersian}
+      </a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label={copy.themeToggle}>
+        <span data-theme-label>{copy.themeToDark}</span>
+      </button>
+      <button
+        class="menu-toggle"
+        type="button"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="site-nav"
+      >
+        {copy.menu}
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const root = document.documentElement;
+  const toggle = document.querySelector('[data-theme-toggle]');
+  const label = document.querySelector('[data-theme-label]');
+  const menuToggle = document.querySelector('[data-menu-toggle]');
+  const nav = document.querySelector('[data-nav]');
+  const locale = document.documentElement.lang === 'fa' ? 'fa' : 'en';
+  const labels = {
+    fa: { dark: 'تم تیره', light: 'تم روشن' },
+    en: { dark: 'Dark theme', light: 'Light theme' },
+  };
+
+  function currentTheme() {
+    return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function syncThemeLabel() {
+    if (!label) return;
+    label.textContent = currentTheme() === 'dark' ? labels[locale].light : labels[locale].dark;
+  }
+
+  toggle?.addEventListener('click', () => {
+    const next = currentTheme() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    syncThemeLabel();
+  });
+
+  menuToggle?.addEventListener('click', () => {
+    const open = nav?.classList.toggle('is-open');
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  syncThemeLabel();
+</script>
