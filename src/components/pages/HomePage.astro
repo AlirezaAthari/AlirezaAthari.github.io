@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Avatar from '../Avatar.astro';
+import LinkHub from '../LinkHub.astro';
+import NoteCard from '../NoteCard.astro';
+import { siteConfig, type Locale } from '../../config/site';
+import { localePath } from '../../lib/paths';
+import { getNotes } from '../../lib/notes';
+import { t } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
+const notes = (await getNotes(locale)).slice(0, 3);
+---
+
+<BaseLayout locale={locale} description={siteConfig.valueProposition[locale]}>
+  <section class="hero">
+    <p class="kicker">{siteConfig.positioning[locale]}</p>
+    <h1>{siteConfig.name[locale]}</h1>
+    <p class="lede">{siteConfig.valueProposition[locale]}</p>
+    <div class="bio-row">
+      <Avatar locale={locale} />
+      <p class="muted">{siteConfig.bio[locale]}</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="links-heading">
+    <div class="section-head">
+      <h2 id="links-heading">{copy.linksHub}</h2>
+    </div>
+    <LinkHub locale={locale} />
+  </section>
+
+  <section class="section" aria-labelledby="notes-heading">
+    <div class="section-head">
+      <h2 id="notes-heading">{copy.latestNotes}</h2>
+      <a href={localePath(locale, 'notes')}>{copy.allNotes}</a>
+    </div>
+    <div class="note-list">
+      {notes.map((note) => <NoteCard locale={locale} note={note} />)}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="work-heading">
+    <div class="section-head">
+      <h2 id="work-heading">{copy.workWithMe}</h2>
+    </div>
+    <p class="muted">{copy.workWithMeLead}</p>
+    <div class="offer-grid" style="margin-top: 1.1rem;">
+      <article class="offer">
+        <h3>{copy.offerWorkflowTitle}</h3>
+        <p>{copy.offerWorkflowBody}</p>
+      </article>
+      <article class="offer">
+        <h3>{copy.offerStandardsTitle}</h3>
+        <p>{copy.offerStandardsBody}</p>
+      </article>
+      <article class="offer">
+        <h3>{copy.offerWorkshopsTitle}</h3>
+        <p>{copy.offerWorkshopsBody}</p>
+      </article>
+    </div>
+    <div class="button-row">
+      <a class="button" href={localePath(locale, 'consulting')}>{copy.consultingCta}</a>
+    </div>
+  </section>
+</BaseLayout>

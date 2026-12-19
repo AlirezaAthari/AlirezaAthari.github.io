@@ -1,0 +1,35 @@
+---
+import { siteConfig, type Locale } from '../config/site';
+import { t, tagLabel } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  project: (typeof siteConfig.projects)[number];
+}
+
+const { locale, project } = Astro.props;
+const copy = t(locale);
+const href = project.href;
+---
+
+<article class="card">
+  <div class="tag-row">
+    <span class="badge">{copy.comingSoon}</span>
+    <span class="badge badge-muted">{copy.starterPlaceholder}</span>
+  </div>
+  <h3>
+    {
+      href ? (
+        <a href={href} rel="noreferrer">
+          {project.title[locale]}
+        </a>
+      ) : (
+        project.title[locale]
+      )
+    }
+  </h3>
+  <p>{project.summary[locale]}</p>
+  <div class="tag-row">
+    {project.tags.map((tag) => <span class="tag">{tagLabel(tag, locale)}</span>)}
+  </div>
+</article>

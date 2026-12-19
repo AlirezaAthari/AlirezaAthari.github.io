@@ -1,0 +1,21 @@
+---
+import { siteConfig, type Locale } from '../config/site';
+import { t } from '../i18n/ui';
+import LinkHub from './LinkHub.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
+---
+
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <p>
+      © {new Date().getFullYear()} {siteConfig.name[locale]}. {copy.footerNote}
+    </p>
+    <LinkHub locale={locale} compact />
+  </div>
+</footer>
