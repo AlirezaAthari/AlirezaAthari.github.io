@@ -5,10 +5,7 @@ date: 2026-12-12
 tags: ['ai', 'tech-debt', 'standards']
 lang: en
 translationKey: ai-without-engineering-rules
-starterDraft: true
 ---
-
-This is a starter draft. Edit the argument, examples, and voice so they match how you actually work with teams.
 
 AI coding tools do not invent a team's engineering culture. They amplify it. If the repository already has clear boundaries, review habits, and a shared definition of "done", a model can help a careful engineer move faster. If those things are missing, the same model produces more code, more variation, and more hidden debt in less time.
 

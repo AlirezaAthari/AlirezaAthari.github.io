@@ -24,11 +24,6 @@ const { Content } = await render(note);
 >
   <article class="article">
     <p><a href={localePath(locale, 'notes')}>{copy.backToNotes}</a></p>
-    {
-      note.data.starterDraft && (
-        <p class="draft-banner">{copy.starterDraft}</p>
-      )
-    }
     <header class="article-header">
       <div class="meta">
         <span>

@@ -5,10 +5,7 @@ date: 2026-12-16
 tags: ['code-review', 'rules', 'skills']
 lang: fa
 translationKey: review-comments-to-rules
-starterDraft: true
 ---
-
-این یه پیش‌نویس اولیه است. کامنت‌ها و متن skill نمونه رو با الگوی واقعی code review خودتون عوض کنید.
 
 یه مهندس ارشد معمولاً می‌تونه حدس بزنه یه PR چه کامنت‌هایی می‌گیره. «این error رو قورت نده.» «این باید پشت مرز سرویس بمونه.» «مسیر failure رو هم اضافه کن، نه فقط happy path.» این جمله‌ها سلیقه شخصی نیستن. استاندارد واقعی تیم‌ان که هنوز به‌جای repo، داخل threadهای code review موندن.
 
