@@ -31,7 +31,7 @@ Current public links:
 | Field | Value |
 | --- | --- |
 | LinkedIn | `https://www.linkedin.com/in/alirezaathary` |
-| GitHub | `https://github.com/AlirezaAthari` |
+| GitHub | `https://github.com/alirezaathary` |
 | Email | `atharyalireza@gmail.com` |
 | Telegram | `https://t.me/alirezaathary` |
 
@@ -91,20 +91,20 @@ Code blocks and inline code stay left-to-right even inside Persian articles.
 
 ## Deploy for free
 
-The production site is the GitHub Pages user site at [https://alirezaathari.github.io](https://alirezaathari.github.io). `astro.config.mjs` defaults to that origin with `base: '/'`.
+The production site is the GitHub Pages user site at [https://alirezaathary.github.io](https://alirezaathary.github.io). `astro.config.mjs` defaults to that origin with `base: '/'`.
 
 The build can still read two environment variables:
 
 | Variable | Meaning | Default |
 | --- | --- | --- |
-| `SITE_URL` | Full origin | `https://alirezaathari.github.io` |
+| `SITE_URL` | Full origin | `https://alirezaathary.github.io` |
 | `BASE_PATH` | Path prefix | `/` |
 
 ### GitHub Pages
 
-1. Push this repository to [`AlirezaAthari/AlirezaAthari.github.io`](https://github.com/AlirezaAthari/AlirezaAthari.github.io).
+1. Push this repository to [`alirezaathary/AlirezaAthary.github.io`](https://github.com/alirezaathary/AlirezaAthary.github.io).
 2. In the repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. The workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds on pushes to `main` and publishes `dist/` to `https://alirezaathari.github.io`.
+3. The workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds on pushes to `main` and publishes `dist/` to `https://alirezaathary.github.io`.
 
 `public/.nojekyll` is included so GitHub Pages serves the static files as-is.
 

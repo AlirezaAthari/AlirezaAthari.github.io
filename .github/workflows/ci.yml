@@ -23,6 +23,6 @@ jobs:
 
       - name: Build
         env:
-          SITE_URL: https://alirezaathari.github.io
+          SITE_URL: https://alirezaathary.github.io
           BASE_PATH: /
         run: npm run build
