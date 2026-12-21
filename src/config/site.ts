@@ -61,7 +61,7 @@ export const siteConfig = {
    */
   links: {
     linkedin: 'https://www.linkedin.com/in/alirezaathary',
-    github: 'https://github.com/AlirezaAthari',
+    github: 'https://github.com/alirezaathary',
     email: 'atharyalireza@gmail.com',
     telegram: 'https://t.me/alirezaathary',
   },
