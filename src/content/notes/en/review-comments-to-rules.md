@@ -5,10 +5,7 @@ date: 2026-12-16
 tags: ['code-review', 'rules', 'skills']
 lang: en
 translationKey: review-comments-to-rules
-starterDraft: true
 ---
-
-This is a starter draft. Replace the sample comments and skill text with patterns from your own reviews.
 
 A senior engineer can often predict the comments a pull request will receive. "Do not swallow this error." "This belongs behind the service boundary." "Add the failure case, not only the happy path." Those sentences are not personal taste. They are the team's real standard, still living in review threads instead of in the repository.
 

@@ -19,14 +19,12 @@ const copy = t(locale);
   description={copy.consultingLead}
   path="consulting"
 >
-  <header class="page-intro">
-    <div class="bio-row">
+  <header class="page-intro page-intro-profile">
+    <div class="profile-heading">
       <Avatar locale={locale} />
-      <div>
-        <h1>{copy.consultingTitle}</h1>
-        <p class="lede">{copy.consultingLead}</p>
-      </div>
+      <h1>{copy.consultingTitle}</h1>
     </div>
+    <p class="lede">{copy.consultingLead}</p>
   </header>
 
   <div class="offer-grid">

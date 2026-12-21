@@ -21,26 +21,26 @@ export const siteConfig = {
 
   /** Short site title used in metadata. */
   title: {
-    fa: 'علیرضا اطهری — مهندسی نرم‌افزار در عصر AI و استانداردهای تیمی',
-    en: 'Alireza Athary — AI-Native Engineering Craft & Team Standards',
+    fa: 'علیرضا اطهری — مهندسی نرم‌افزار AI-native، معماری، و استانداردهای تیمی',
+    en: 'Alireza Athary — AI-Native Engineering, Architecture & Team Standards',
   } satisfies LocalizedString,
 
   /** One-line positioning under the name. */
   positioning: {
-    fa: 'مهندسی نرم‌افزار در عصر AI و استانداردهای تیمی',
-    en: 'AI-Native Engineering Craft & Team Standards',
+    fa: 'مهندسی نرم‌افزار AI-native، معماری، و استانداردهای تیمی',
+    en: 'AI-Native Engineering, Architecture & Team Standards',
   } satisfies LocalizedString,
 
   /** Concise value proposition for the home hero. */
   valueProposition: {
-    fa: 'کمک می‌کنم تیم‌های نرم‌افزاری AI workflow رو با کیفیت کد، rule و skill تیمی، و استاندارد code review برای سیستم‌های واقعی و production یکی کنن.',
-    en: 'I help production software teams combine AI engineering workflows with code quality, practical rules and skills, and review standards that hold up in real systems.',
+    fa: 'کمک می‌کنم تیم‌های نرم‌افزاری AI workflow رو با معماری قابل نگهداری، ابزار و اتوماسیون مهندسی، و استاندارد تیمی برای سیستم‌های واقعی production یکی کنن.',
+    en: 'I help production software teams combine AI-native engineering workflows with maintainable architecture, developer tooling, and team standards that hold up in real systems.',
   } satisfies LocalizedString,
 
   /** Short independent-practice bio. Keep this free of employer or product names. */
   bio: {
-    fa: 'مهندس نرم‌افزارم. تمرکزم اینه که وقتی AI وارد کار تیم می‌شه، کیفیت کد شل نشه: rule واضح، code review دقیق، و skillهایی که هم مهندس و هم coding agent بتونن دنبال کنن.',
-    en: 'I am a software engineer focused on engineering habits that stay reliable when AI tools enter the workflow: clear rules, careful review, and skills that both people and coding agents can follow.',
+    fa: 'مهندس نرم‌افزارم. روی AI workflow، طراحی سیستم‌های full-stack، و عادت‌هایی کار می‌کنم که با رشد تیم tech debt نسازن: rule و skill قابل اجرا، CI/CD قابل اعتماد، و استاندارد مهندسی که هم مهندس و هم coding agent بتونن دنبال کنن.',
+    en: 'I am a software engineer working on AI-native workflows, full-stack system design, and the habits that keep teams from accumulating tech debt as they scale: executable rules and skills, reliable CI/CD, and engineering standards that both people and coding agents can follow.',
   } satisfies LocalizedString,
 
   /**
@@ -67,7 +67,7 @@ export const siteConfig = {
   },
 
   /**
-   * Upcoming open-source work. These cards are starter placeholders.
+   * Upcoming open-source work.
    * Set `href` when a repository is public; keep `status: 'coming-soon'` until then.
    */
   projects: [
@@ -76,42 +76,42 @@ export const siteConfig = {
       status: 'coming-soon' as const,
       href: '',
       title: {
-        fa: 'template مربوط به rule و skill مهندسی',
-        en: 'Engineering Rules & Skills Template',
+        fa: 'template مربوط به rule و skill برای coding agent',
+        en: 'Engineering Rules & Skills Template for AI Agents',
       } satisfies LocalizedString,
       summary: {
-        fa: 'repo متن‌باز پیش‌رو برای ruleهای تیمی، skillهای coding agent، و قراردادهای کیفیت کد. فعلاً پیش‌نویسه و به‌زودی منتشر می‌شه.',
-        en: 'Upcoming open-source repository for team rules, coding-agent skills, and code-quality conventions. Starter placeholder — coming soon.',
+        fa: 'repo متن‌باز پیش‌رو برای ruleهای تیمی، skillهای coding agent، و workflow مبتنی بر context و spec که به‌زودی منتشر می‌شه.',
+        en: 'Upcoming open-source repository for team rules, coding-agent skills, and context- and spec-driven workflows.',
       } satisfies LocalizedString,
-      tags: ['rules', 'skills', 'standards'],
-    },
-    {
-      id: 'code-review-playbook',
-      status: 'coming-soon' as const,
-      href: '',
-      title: {
-        fa: 'template استاندارد code review',
-        en: 'Code Review Standards Template',
-      } satisfies LocalizedString,
-      summary: {
-        fa: 'template عملی برای تبدیل کامنت‌های تکراری code review به چک‌لیست، ruleهای repo، و skill قابل استفاده تو تیم. پیش‌نویس اولیه — به‌زودی.',
-        en: 'A practical template for turning recurring review comments into checklists, repository rules, and reusable team skills. Starter placeholder — coming soon.',
-      } satisfies LocalizedString,
-      tags: ['code-review', 'standards'],
+      tags: ['rules', 'skills', 'ai'],
     },
     {
       id: 'ai-native-workflow-kit',
       status: 'coming-soon' as const,
       href: '',
       title: {
-        fa: 'کیت AI workflow',
-        en: 'AI-Native Workflow Kit',
+        fa: 'کیت AI workflow و معماری',
+        en: 'AI-Native Engineering Workflow & Architecture Kit',
       } satisfies LocalizedString,
       summary: {
-        fa: 'نقطه شروع برای راه انداختن AI workflow تیمی، بدون اینکه کیفیت و مسئولیت مهندسی قربانی بشه. پیش‌نویس — به‌زودی.',
-        en: 'A starter kit for introducing AI tooling into a team workflow without giving up quality or engineering ownership. Starter placeholder — coming soon.',
+        fa: 'نقطه شروع برای راه انداختن AI workflow تیمی همراه با طراحی معماری قابل نگهداری و حفظ مسئولیت مهندسی.',
+        en: 'A practical kit for introducing AI tooling into a team workflow alongside maintainable architecture and clear engineering ownership.',
       } satisfies LocalizedString,
-      tags: ['ai', 'workflow'],
+      tags: ['ai', 'workflow', 'architecture'],
+    },
+    {
+      id: 'developer-tooling-quality',
+      status: 'coming-soon' as const,
+      href: '',
+      title: {
+        fa: 'playbook ابزار و کیفیت مهندسی',
+        en: 'Practical Developer Tooling & Quality Playbook',
+      } satisfies LocalizedString,
+      summary: {
+        fa: 'راهنمای عملی برای ابزار توسعه، اتوماسیون، تست، CI/CD، و کیفیت کد در تحویل روزانه تیم.',
+        en: 'A practical playbook for developer tooling, automation, testing, CI/CD, and day-to-day engineering quality.',
+      } satisfies LocalizedString,
+      tags: ['tooling', 'ci-cd', 'standards'],
     },
   ],
 } as const;

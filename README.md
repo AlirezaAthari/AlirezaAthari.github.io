@@ -2,7 +2,7 @@
 
 A fast, static, bilingual personal site for **Alireza Athary** / **علیرضا اطهری**. Persian is the default (`/fa/`, RTL). English lives at `/en/` (LTR). There is no backend: the production output is plain HTML, CSS, and JavaScript.
 
-The site is focused on an independent engineering brand: **AI-Native Engineering Craft & Team Standards**.
+The site is focused on an independent engineering brand: **AI-Native Engineering, Architecture & Team Standards**.
 
 ## Quick start
 
@@ -69,10 +69,9 @@ Frontmatter:
 title: عنوان یادداشت
 description: یک جملهٔ کوتاه
 date: 2026-12-19
-tags: ['ai', 'code-review']
+tags: ['ai', 'rules']
 lang: fa
 translationKey: your-note-slug
-starterDraft: false
 ---
 
 متن یادداشت…
@@ -82,7 +81,7 @@ English file: same fields, with `lang: en` and English `title` / `description` /
 
 Known tags and their labels are listed in `tagLabels` inside `src/i18n/ui.ts`. You can add a new tag id there.
 
-Starter drafts currently on the site:
+Notes currently on the site:
 
 1. Why adding AI to a team without engineering rules only accelerates tech debt
 2. Turning recurring code-review comments into practical team rules and skills
